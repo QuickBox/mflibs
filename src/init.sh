@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 ################################################################################
 # @file_name: init
-# @version: 1.1.380
+# @version: 1.1.381
 # @project_name: mflibs
 # @description: a loader for the mflibs libraries
 #
@@ -35,7 +35,14 @@ mflibs::environment::init() {
 # shellcheck disable=2068,1090
 ################################################################################
 mflibs::import() {
-  [[ $* =~ "verbose" ]] && declare -xgi verbosity=1 && declare -xga MFLIBS_LOADED+=("verbose") && echo -ne "\033[38;5;44minfo\e[0m: verbosity enabled\n"
+  if [[ $* =~ "verbose" ]]; then
+    # verbosity is exported, so a script started by one that already enabled it
+    # (qb and the script it runs both read the same -v) inherits it: announce it
+    # once, on the first switch-on
+    [[ ${verbosity:-} == 1 ]] || echo -ne "\033[38;5;44minfo\e[0m: verbosity enabled\n"
+    declare -xgi verbosity=1
+    declare -xga MFLIBS_LOADED+=("verbose")
+  fi
   for l in ${@//,/ }; do
     [[ $l == "verbose" ]] && continue
     if [[ -f ${mflibs_lib_location}/${l}.sh ]]; then
