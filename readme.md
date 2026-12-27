@@ -12,7 +12,7 @@
 
 mflibs is a set of small, importable Bash libraries for scripts that run on Debian and Ubuntu: output and status messages, logging, array and directory helpers, input checks, and distro and network information. It needs Bash 4.0 or newer.
 
-It was written by Jamie Dobbs ([mschf-dev/mflibs](https://github.com/mschf-dev/mflibs)). This repository is the version maintained by QuickBox, which uses it in [QuickBox](https://quickbox.io) and in [qb-compile](https://github.com/QuickBox/qb-compile).
+It was written by Jamie Dobbs ([mschf-dev/mflibs](https://github.com/mschf-dev/mflibs)). This repository is the version maintained by QuickBox, which uses it in [QuickBox](https://quickbox.io) and in [qb-compile](https://github.com/QuickBox/qb.compile).
 
 ## Install
 
